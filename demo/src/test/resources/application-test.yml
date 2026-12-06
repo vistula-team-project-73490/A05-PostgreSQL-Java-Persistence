@@ -1,0 +1,7 @@
+# Integration tests run against a real PostgreSQL 16 (docker compose up -d),
+# in the separate database shop_test created by docker/init/01-test-db.sql
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shop_test?reWriteBatchedInserts=true
+  flyway:
+    clean-disabled: false

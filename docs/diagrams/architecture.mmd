@@ -1,0 +1,12 @@
+flowchart LR
+  C["Client<br/>curl / browser / tests"] -->|HTTP JSON| W
+  subgraph App["Spring Boot 3 application - Java 21"]
+    W["web<br/>REST controllers<br/>ApiExceptionHandler"] --> S["service<br/>Transactional services<br/>OrderService, ProductService"]
+    S --> R["repository<br/>Spring Data JPA"]
+    W --> J["jdbc<br/>SalesReportDao<br/>plain JDBC"]
+    R --> H["Hibernate 6<br/>JPA provider"]
+    H --> K["HikariCP<br/>connection pool"]
+    J --> K
+    F["Flyway<br/>V1 to V3 migrations"] --> K
+  end
+  K -->|PostgreSQL JDBC driver| DB[("PostgreSQL 16<br/>docker compose")]

@@ -1,0 +1,35 @@
+erDiagram
+  CUSTOMERS ||--o{ ORDERS : places
+  ORDERS ||--|{ ORDER_ITEMS : contains
+  PRODUCTS ||--o{ ORDER_ITEMS : "ordered as"
+  CUSTOMERS {
+    bigint id PK
+    varchar name
+    varchar email UK
+    varchar city
+    varchar loyalty_tier
+    timestamptz created_at
+  }
+  PRODUCTS {
+    bigint id PK
+    varchar sku UK
+    varchar name
+    varchar category
+    numeric price
+    int stock
+    bigint version
+  }
+  ORDERS {
+    bigint id PK
+    bigint customer_id FK
+    timestamptz created_at
+    varchar status
+    numeric total
+  }
+  ORDER_ITEMS {
+    bigint id PK
+    bigint order_id FK
+    bigint product_id FK
+    int quantity
+    numeric unit_price
+  }

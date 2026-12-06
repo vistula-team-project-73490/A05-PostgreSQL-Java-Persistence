@@ -1,0 +1,9 @@
+flowchart TB
+  A["Your code: OrderService"] --> B["Spring Data JPA<br/>repositories, derived queries"]
+  B --> C["JPA API (jakarta.persistence)<br/>EntityManager, JPQL"]
+  C --> D["Hibernate ORM<br/>mapping, persistence context, SQL generation"]
+  A -.-> E["Spring JdbcTemplate / plain JDBC"]
+  D --> F["JDBC API (java.sql)<br/>Connection, PreparedStatement, ResultSet"]
+  E --> F
+  F --> G["HikariCP pool + PostgreSQL JDBC driver"]
+  G --> H[("PostgreSQL server<br/>wire protocol, port 5432")]

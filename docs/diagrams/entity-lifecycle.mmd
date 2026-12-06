@@ -1,0 +1,9 @@
+stateDiagram-v2
+  [*] --> Transient: new Product(...)
+  Transient --> Managed: persist() / save()
+  Managed --> Managed: setter -> dirty checking -> UPDATE at flush
+  Managed --> Detached: transaction ends / clear() / close()
+  Detached --> Managed: merge() / save()
+  Managed --> Removed: remove() / delete()
+  Removed --> [*]: DELETE at flush
+  [*] --> Managed: find() / query result

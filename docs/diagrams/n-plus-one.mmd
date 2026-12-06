@@ -1,0 +1,10 @@
+flowchart LR
+  subgraph Lazy["Lazy loading in a loop"]
+    L1["SELECT orders WHERE customer_id = 1"] --> L2["SELECT items WHERE order_id = 1"]
+    L1 --> L3["SELECT items WHERE order_id = 2"]
+    L1 --> L4["... one per order"]
+    L2 --> L5["SELECT product WHERE id = ..."]
+  end
+  subgraph Fetch["JOIN FETCH / EntityGraph"]
+    F1["SELECT o.*, c.*, i.*, p.*<br/>FROM orders o JOIN customers c<br/>JOIN order_items i JOIN products p<br/>WHERE o.customer_id = 1"]
+  end

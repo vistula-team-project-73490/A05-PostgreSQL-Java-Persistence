@@ -1,0 +1,55 @@
+### A05 demo requests - IntelliJ IDEA / VS Code REST Client. App must run on :8080.
+
+### 1. Products, page 0, size 5 (Spring Data paging)
+GET http://localhost:8080/api/products?size=5
+
+### 2. Products of one category (derived query findByCategory)
+GET http://localhost:8080/api/products?category=laptops
+
+### 3. One order with items (EntityGraph, one SQL statement)
+GET http://localhost:8080/api/orders/1
+
+### 4. Orders of a customer (JOIN FETCH)
+GET http://localhost:8080/api/customers/1/orders
+
+### 5. Place an order (one transaction: stock + order + items)
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{"customerId": 1, "items": [{"productId": 1, "quantity": 1}, {"productId": 2, "quantity": 2}]}
+
+### 6. Out of stock -> 409, nothing is saved (rollback)
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{"customerId": 1, "items": [{"productId": 3, "quantity": 1}, {"productId": 4, "quantity": 999999}]}
+
+### 7. Validation error -> 400
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{"customerId": 1, "items": []}
+
+### 8. Change price with the current version (see "version" in request 1) -> 200
+PUT http://localhost:8080/api/products/5/price
+Content-Type: application/json
+
+{"price": 2999.00, "version": 0}
+
+### 9. Same request again with the old version -> 409 (optimistic locking)
+PUT http://localhost:8080/api/products/5/price
+Content-Type: application/json
+
+{"price": 1.00, "version": 0}
+
+### 10. JDBC report: CTE + window function
+GET http://localhost:8080/api/reports/revenue-by-category
+
+### 11. JDBC report: RANK() OVER (PARTITION BY city ...)
+GET http://localhost:8080/api/reports/top-customers?limit=5
+
+### 12. N+1 problem vs JOIN FETCH (SQL statement counts from Hibernate statistics)
+GET http://localhost:8080/api/demo/n-plus-one?customerId=1
+
+### 13. JDBC batch vs JPA saveAll
+POST http://localhost:8080/api/demo/batch?rows=5000

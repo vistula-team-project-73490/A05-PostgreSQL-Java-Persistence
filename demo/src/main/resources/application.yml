@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: a05-shop
+  datasource:
+    # reWriteBatchedInserts lets the PostgreSQL driver turn JDBC batches into multi-row INSERTs
+    url: jdbc:postgresql://localhost:5432/shop?reWriteBatchedInserts=true
+    username: shop
+    password: shop
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    open-in-view: false            # no lazy loading in the web layer - forces explicit fetching
+    hibernate:
+      ddl-auto: validate           # Flyway owns the schema; Hibernate only checks the mapping
+    properties:
+      hibernate:
+        generate_statistics: true  # used by the N+1 demo to count SQL statements
+  flyway:
+    enabled: true                  # runs db/migration/V*.sql on startup
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.hibernate.engine.internal.StatisticalLoggingSessionEventListener: WARN
+
+---
+# Start with  --spring.profiles.active=sql  to print every SQL statement (N+1 demo)
+spring:
+  config:
+    activate:
+      on-profile: sql
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE

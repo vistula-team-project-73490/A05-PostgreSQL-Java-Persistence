@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant Client
+  participant Ctrl as OrderController
+  participant Svc as OrderService (@Transactional)
+  participant Repo as Repositories / Hibernate
+  participant DB as PostgreSQL
+  Client->>Ctrl: POST /api/orders
+  Ctrl->>Svc: placeOrder(request)
+  Svc->>DB: BEGIN
+  loop each line (sorted by productId)
+    Svc->>Repo: decrementStock(id, qty)
+    Repo->>DB: UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?
+    DB-->>Svc: 1 row (or 0 -> OutOfStockException)
+  end
+  Svc->>Repo: save(order) - cascade to items
+  Repo->>DB: INSERT orders, INSERT order_items
+  Svc->>DB: COMMIT (or ROLLBACK on exception)
+  Svc-->>Ctrl: OrderDto
+  Ctrl-->>Client: 201 Created (409 / 404 / 400 on errors)
